@@ -790,9 +790,17 @@ def send_email(email_type, to_email, from_user, site_title=None, site_url=None, 
     subject = render(subject_template, subject_vars)
     body_html = render_html_template(email_type+"_template.html", body_vars)
 
+    # Reply-To lets admins answer a join request straight from their inbox;
+    # the From address is the portal, so a plain reply would never reach the requester.
+    headers = {}
+    if email_type == "organization_participation" and from_user.email \
+            and to_email != from_user.email:
+        headers["Reply-To"] = from_user.email
+
     name = _get_random_username_from_email(to_email)
     mailer._mail_recipient(
-        name, to_email, site_title, site_url, subject, "sample_body", body_html=body_html
+        name, to_email, site_title, site_url, subject, "sample_body",
+        body_html=body_html, headers=headers
     )
 
 
