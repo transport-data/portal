@@ -1,4 +1,4 @@
-FROM ckan/ckan-base:2.11.6
+FROM datopian/ckan:2.12.1-secure
 
 ENV CKAN_INI /srv/app/ckan.ini
 
@@ -8,7 +8,7 @@ USER root
 
 # Python's requests trusts certifi, not the OS store, so the eMudhra/emSign
 # roots must be removed from both. pip bundles its own certifi, so upgrade it too.
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git && rm -rf /var/lib/apt/lists/*
 RUN pip3 install --upgrade "pip>=26.2.2" "certifi>=2026.10.19"
 
 # Install any extensions needed by your CKAN instance
@@ -24,8 +24,8 @@ RUN apt update && apt install -y --no-install-recommends procps postgresql-clien
 # RUN pip3 install --no-cache-dir -e git+https://github.com/datopian/ckanext-auth.git@v2.11#egg=ckanext-auth
 
 ## DCAT
-RUN  pip3 install -e git+https://github.com/ckan/ckanext-dcat.git@v2.0.0#egg=ckanext-dcat && \
-    pip3 install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/v2.0.0/requirements.txt
+RUN  pip3 install -e git+https://github.com/ckan/ckanext-dcat.git@v2.4.6#egg=ckanext-dcat && \
+    pip3 install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/v2.4.6/requirements.txt
 
 ## Hierarchy
 RUN  pip3 install -e git+https://github.com/ckan/ckanext-hierarchy.git@abb4e2d3961a88c2622e4b4bdec1d711b677dc7c#egg=ckanext-hierarchy && \
